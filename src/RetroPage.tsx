@@ -36,7 +36,7 @@ import { evento } from "./pixel";
 
 /* Links de checkout: troque pelos links reais de cada plano. */
 const iniciarCompra = (plano: string, preco: string) =>
-  evento("InitiateCheckout", {
+  evento("AddToCart", {
     content_name: `Retrô a Dois · ${plano}`,
     value: Number(preco.replace(",", ".")),
     currency: "BRL",
