@@ -32,8 +32,16 @@ import {
 
 import { Ilustracao } from "./exemplo/arte";
 import { FOTOS } from "./exemplo/fotos";
+import { evento } from "./pixel";
 
 /* Links de checkout: troque pelos links reais de cada plano. */
+const iniciarCompra = (plano: string, preco: string) =>
+  evento("InitiateCheckout", {
+    content_name: `Retrô a Dois · ${plano}`,
+    value: Number(preco.replace(",", ".")),
+    currency: "BRL",
+  });
+
 const CHECKOUT = {
   basica: "https://pay.kiwify.com.br/JSrFo7E",
   completa: "https://pay.kiwify.com.br/jSjdHtY",
@@ -1266,7 +1274,11 @@ function Planos() {
                   </li>
                 ))}
               </ul>
-              <a href={CHECKOUT[p.id]} className="ra-btn ra-btn--full">
+              <a
+                href={CHECKOUT[p.id]}
+                className="ra-btn ra-btn--full"
+                onClick={() => iniciarCompra(p.id, p.preco)}
+              >
                 {p.cta}
               </a>
             </article>
@@ -1369,6 +1381,7 @@ function Capsula() {
           </p>
           <a
             href={CHECKOUT.inesquecivel}
+            onClick={() => iniciarCompra("inesquecivel", "49,90")}
             className="ra-btn ra-rise"
             style={{ "--i": 4 } as CSSProperties}
           >

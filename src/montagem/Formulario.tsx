@@ -14,6 +14,7 @@ import {
 
 import type { Plano } from "../exemplo/dados";
 import { TEMAS } from "../exemplo/temas";
+import { evento } from "../pixel";
 import { enviarPedido, modoTeste, novoSlug, subirArquivo } from "./backend";
 import {
   ANO,
@@ -434,6 +435,9 @@ export function Formulario() {
         dados,
       });
       localStorage.removeItem(RASCUNHO);
+      evento("CompleteRegistration", {
+        content_name: `Retrô a Dois · ${f.plano}`,
+      });
       setPronto(slug);
     } catch (e) {
       console.error(e);
