@@ -10,4 +10,4 @@ export const SUPABASE_URL = "https://nolpxnihzakztzcejdby.supabase.co";
 export const SUPABASE_ANON_KEY = "sb_publishable_TiIpsJ5IKFWdQuck_zaa9A_XHk8Ttav";
 
 /** Endereço público do site (usado para montar o link de cada Retrô). */
-export const SITE = "https://fabiola-ss.github.io/retro-a-dois";
+export const SITE = "https://retroadois.online";

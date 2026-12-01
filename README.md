@@ -2,9 +2,9 @@
 
 Página de vendas da Retrô a Dois, a retrospectiva interativa do casal.
 
-Link publicado: https://fabiola-ss.github.io/retro-a-dois/
+Link publicado: https://retroadois.online/
 
-Retrô de exemplo: https://fabiola-ss.github.io/retro-a-dois/exemplo/
+Retrô de exemplo: https://retroadois.online/exemplo/
 
 ## Páginas
 
@@ -38,9 +38,9 @@ Enquanto o Supabase não estiver configurado, tudo funciona em **modo de teste**
 
 Em cada um dos 3 produtos, use como link de entrega (e de redirecionamento depois da compra):
 
-- Básica: `https://fabiola-ss.github.io/retro-a-dois/montar/?plano=basica`
-- Completa: `https://fabiola-ss.github.io/retro-a-dois/montar/?plano=completa`
-- Inesquecível: `https://fabiola-ss.github.io/retro-a-dois/montar/?plano=inesquecivel`
+- Básica: `https://retroadois.online/montar/?plano=basica`
+- Completa: `https://retroadois.online/montar/?plano=completa`
+- Inesquecível: `https://retroadois.online/montar/?plano=inesquecivel`
 
 ## Onde fica cada coisa
 
