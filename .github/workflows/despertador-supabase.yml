@@ -1,0 +1,22 @@
+# Mantém o Supabase (plano grátis) acordado: faz uma consulta simples ao banco
+# duas vezes por dia, para o projeto nunca ser pausado por falta de uso.
+name: Despertador do Supabase
+
+on:
+  schedule:
+    - cron: "17 9,21 * * *"
+  workflow_dispatch:
+
+jobs:
+  acordar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Consultar o banco
+        run: |
+          code=$(curl -s -o resposta.txt -w "%{http_code}" -X POST \
+            "https://nolpxnihzakztzcejdby.supabase.co/rest/v1/rpc/ver_retro" \
+            -H "apikey: sb_publishable_TiIpsJ5IKFWdQuck_zaa9A_XHk8Ttav" \
+            -H "Content-Type: application/json" \
+            -d '{"p_slug":"despertador"}')
+          echo "HTTP $code"; cat resposta.txt
+          test "$code" = "200"
