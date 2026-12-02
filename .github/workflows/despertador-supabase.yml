@@ -13,7 +13,7 @@ jobs:
     steps:
       - name: Consultar o banco
         run: |
-          code=$(curl -s -o resposta.txt -w "%{http_code}" -X POST \
+          code=$(curl -sS --retry 4 --retry-delay 20 --retry-all-errors -o resposta.txt -w "%{http_code}" -X POST \
             "https://nolpxnihzakztzcejdby.supabase.co/rest/v1/rpc/ver_retro" \
             -H "apikey: sb_publishable_TiIpsJ5IKFWdQuck_zaa9A_XHk8Ttav" \
             -H "Content-Type: application/json" \
