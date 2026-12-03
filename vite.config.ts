@@ -17,6 +17,7 @@ export default defineConfig({
         montar: resolve(import.meta.dirname, "src/montar/index.html"),
         retro: resolve(import.meta.dirname, "src/r/index.html"),
         painel: resolve(import.meta.dirname, "src/painel/index.html"),
+        pt: resolve(import.meta.dirname, "src/pt/index.html"),
       },
     },
   },

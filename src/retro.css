@@ -3345,3 +3345,18 @@
   font-size: 12px;
   padding: 3px 0 5px;
 }
+
+/* página de Portugal: um único preço, um cartão só */
+.ra-plans.ra-plans--uma {
+  display: flex;
+  justify-content: center;
+  max-width: none;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0;
+  overflow: visible;
+}
+.ra-plans--uma .ra-plan {
+  flex: 0 1 460px;
+  width: 100%;
+}
