@@ -45,8 +45,19 @@ const linkDa = (p: Pedido) => `${SITE}/r/?id=${p.slug}`;
 /* no modo de teste os pedidos só existem neste navegador, então o link é local */
 const linkLocal = (p: Pedido) => (modoTeste ? `../r/?id=${p.slug}` : linkDa(p));
 
+const dePortugal = (p: Pedido) =>
+  (p.dados as { pais?: string } | null)?.pais === "pt";
+
 function whatsapp(p: Pedido) {
   const d = p.dados as { para?: string; bonus?: Bonus };
+  if (dePortugal(p)) {
+    const msg =
+      `Olá, ${p.cliente_nome}! A vossa Retrô está pronta ❤\n\n` +
+      `Aqui está o link para entregares a ${d.para ?? "o teu amor"}:\n${linkDa(p)}\n\n` +
+      `Dica: abre no telemóvel, com o som ligado. Se quiseres algum ajuste, é só responder a esta mensagem.`;
+    const num = p.cliente_whatsapp.replace(/\D/g, "");
+    return `https://wa.me/${num.length === 9 ? `351${num}` : num}?text=${encodeURIComponent(msg)}`;
+  }
   const b = d.bonus ?? {};
   const mimos = [
     b.trilha && "a trilha sonora",
@@ -295,6 +306,7 @@ export function Painel() {
                 {p.cliente_email || "sem e-mail"}
               </p>
               <p className="mf-pedido__info">
+                {dePortugal(p) && "🇵🇹 Portugal · "}
                 Plano {NOME_PLANO[p.plano] ?? p.plano} ·{" "}
                 {new Date(p.criado_em).toLocaleString("pt-BR")} ·{" "}
                 {p.cliente_whatsapp}
@@ -307,8 +319,9 @@ export function Painel() {
               )}
               {p.status === "novo" && (
                 <p className="mf-pedido__aviso">
-                  Antes de aprovar, confira na Kiwify se este e-mail pagou o
-                  plano {NOME_PLANO[p.plano]}.
+                  {dePortugal(p)
+                    ? "Antes de aprovar, confira na Hotmart se este e-mail pagou a Retrô de Portugal (12 €)."
+                    : `Antes de aprovar, confira na Kiwify se este e-mail pagou o plano ${NOME_PLANO[p.plano]}.`}
                 </p>
               )}
               <div className="mf-pedido__acoes">
