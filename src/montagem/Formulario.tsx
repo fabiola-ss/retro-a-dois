@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 
 import type { Plano } from "../exemplo/dados";
+import { LINGUAGENS } from "../exemplo/linguagem";
 import { TEMAS } from "../exemplo/temas";
 import { evento } from "../pixel";
 import { enviarPedido, modoTeste, novoSlug, subirArquivo } from "./backend";
@@ -525,6 +526,21 @@ export function Formulario() {
                 {txt("para", { placeholder: "Leo", max: 30 })}
               </Campo>
             </div>
+            <Campo
+              rotulo="Como a Retrô fala com vocês"
+              dica="Para os textos saírem certinhos: juntos ou juntas, sozinho ou sozinha."
+            >
+              <select
+                value={f.linguagem}
+                onChange={(e) => muda("linguagem", e.target.value)}
+              >
+                {LINGUAGENS.map((l) => (
+                  <option key={l.id} value={l.id}>
+                    {l.nome}
+                  </option>
+                ))}
+              </select>
+            </Campo>
             <Campo
               rotulo="Juntos desde *"
               dica="A data em que começaram a namorar (ou se conheceram)."

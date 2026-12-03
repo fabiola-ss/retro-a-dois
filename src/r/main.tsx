@@ -5,6 +5,7 @@ import { createRoot } from "react-dom/client";
 import "../exemplo/retro.css";
 import { usarRetro, type Retro } from "../exemplo/dados";
 import { RetroExemplo } from "../exemplo/Retro";
+import { concordarDados } from "../exemplo/genero";
 import { lerRetro, resolverArquivos } from "../montagem/backend";
 import { reviverRetro } from "../montagem/montar";
 
@@ -17,7 +18,9 @@ function PaginaRetro() {
     (async () => {
       const p = id ? await lerRetro(id) : null;
       if (!p) return setEstado("nada");
-      const dados = reviverRetro(await resolverArquivos(p.dados as Retro));
+      const dados = reviverRetro(
+        concordarDados(await resolverArquivos(p.dados as Retro)),
+      );
       usarRetro(dados);
       document.title = `${dados.de} & ${dados.para} · Retrô a Dois`;
       setEstado("pronta");

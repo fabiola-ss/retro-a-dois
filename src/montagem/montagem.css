@@ -703,3 +703,18 @@ textarea {
   padding: 4px 8px;
   border-radius: 8px;
 }
+
+.mf-linguagem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 14px;
+}
+.mf-linguagem select {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  padding: 6px 8px;
+  border-radius: 8px;
+}

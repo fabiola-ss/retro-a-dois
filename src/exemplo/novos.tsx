@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 
 import { RETRO } from "./dados";
+import { concordar } from "./genero";
 
 /* ------------------------- contador ao vivo ------------------------- */
 
@@ -30,9 +31,9 @@ export function JuntosAoVivo() {
     [Math.floor(ms / 1000) % 60, "seg"],
   ] as const;
   return (
-    <div className="rx-aovivo" role="timer" aria-label="Tempo juntos">
+    <div className="rx-aovivo" role="timer" aria-label={concordar("Tempo juntos")}>
       <span className="rx-aovivo__rotulo">
-        <i aria-hidden="true" /> Juntos há
+        <i aria-hidden="true" /> {concordar("Juntos")} há
       </span>
       <div className="rx-aovivo__nums">
         {partes.map(([v, l]) => (

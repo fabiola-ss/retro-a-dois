@@ -1,0 +1,1 @@
+var e=[{id:`padrao`,nome:`Padrão (juntos, sozinho)`},{id:`ela`,nome:`Ela recebe (sozinha, juntos)`},{id:`elas`,nome:`Duas mulheres (juntas)`}];export{e as t};

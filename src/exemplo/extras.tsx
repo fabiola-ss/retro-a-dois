@@ -7,6 +7,7 @@ import { Check, Download, Heart, Share2, Trophy, X } from "lucide-react";
 
 import { Ilustracao, Polaroid } from "./arte";
 import { RETRO } from "./dados";
+import { casalDelas } from "./genero";
 
 export const reduz = () =>
   typeof window !== "undefined" &&
@@ -233,7 +234,9 @@ export function Quiz({ auto }: { auto: boolean }) {
         </div>
       ) : (
         <div className="rx-quiz rx-quiz--fim">
-          <p className="rx-kicker">Vocês dois concordaram em</p>
+          <p className="rx-kicker">
+            Vocês {casalDelas() ? "duas" : "dois"} concordaram em
+          </p>
           <h2 className="rx-titulo">
             {acertos} de {q.length}
           </h2>

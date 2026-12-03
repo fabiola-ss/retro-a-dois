@@ -2,6 +2,7 @@
    As Retrôs dos clientes usam este mesmo formato: o formulário em /montar/
    monta um objeto assim, e a página /r/ o carrega com usarRetro(). */
 
+import type { Linguagem } from "./linguagem";
 import type { Tema } from "./temas";
 import { FOTOS as F } from "./fotos";
 
@@ -16,6 +17,8 @@ export const EXEMPLO = {
   temPedido: false as boolean,
   /* mimos liberados no painel, fora do plano comprado */
   bonus: {} as { trilha?: boolean; tema?: boolean; convite?: boolean },
+  /* concordância de gênero dos textos (ver genero.ts) */
+  linguagem: "padrao" as Linguagem,
   de: "Ana",
   para: "Leo",
   ano: 2026,

@@ -24,6 +24,7 @@ import {
 
 import { Ilustracao, Polaroid } from "./arte";
 import { RETRO } from "./dados";
+import { casalDelas, concordar } from "./genero";
 import { reduz } from "./extras";
 
 /* ----------------------------- mês a mês ----------------------------- */
@@ -219,7 +220,7 @@ export function MapaDoAno({ on }: { on: boolean }) {
         <b>
           <SobeNumero valor={RETRO.mapa.km} on={on} /> km
         </b>
-        percorridos juntos em {lugares.length} lugares
+        percorridos {concordar("juntos")} em {lugares.length} lugares
       </p>
     </>
   );
@@ -260,7 +261,7 @@ export function Cardapio() {
             ))}
         </dl>
         <p className="rx-menu__rodape">
-          Aberto todos os dias · reservas só para dois
+          Aberto todos os dias · reservas só para {casalDelas() ? "duas" : "dois"}
         </p>
       </div>
     </>

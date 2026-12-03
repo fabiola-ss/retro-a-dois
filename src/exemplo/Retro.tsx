@@ -44,6 +44,7 @@ import {
   Videos,
 } from "./mais";
 import { CartaAudio, JuntosAoVivo, Playlist, Responder } from "./novos";
+import { casalDelas, sozinho } from "./genero";
 import { aplicarTema, TEMAS, type Tema } from "./temas";
 import { criarTrilha } from "./trilha";
 
@@ -411,8 +412,8 @@ export function RetroExemplo() {
                 onClick={() => setAuto(!auto)}
                 aria-label={
                   auto
-                    ? "Pausar o modo assistir sozinho"
-                    : "Assistir sozinho, como um filme"
+                    ? `Pausar o modo assistir ${sozinho()}`
+                    : `Assistir ${sozinho()}, como um filme`
                 }
                 aria-pressed={auto}
               >
@@ -436,7 +437,7 @@ export function RetroExemplo() {
               className="rx-autodica"
               onClick={() => setAuto(true)}
             >
-              <Play size={14} /> Assistir sozinho, como um filme
+              <Play size={14} /> Assistir {sozinho()}, como um filme
             </button>
           )}
         </>
@@ -563,7 +564,7 @@ function Abertura({ on }: { on: boolean }) {
       <div className="rx-abertura__foto">
         <Polaroid
           cena={RETRO.fotoFavorita}
-          legenda="nós dois"
+          legenda={casalDelas() ? "nós duas" : "nós dois"}
           rot={-4}
           className={on ? "cai" : ""}
         />

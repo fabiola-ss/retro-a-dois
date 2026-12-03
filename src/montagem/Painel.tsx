@@ -25,6 +25,7 @@ import {
   type Status,
 } from "./backend";
 import { SITE } from "./config";
+import { LINGUAGENS, type Linguagem } from "../exemplo/linguagem";
 import { TEMAS, type Tema } from "../exemplo/temas";
 
 type Bonus = { trilha?: boolean; tema?: boolean; convite?: boolean };
@@ -182,16 +183,24 @@ export function Painel() {
   };
 
   /* mimos fora do plano: trilha sonora, tema de cores e convite com QR */
-  const presente = async (p: Pedido, mudar: { bonus?: Bonus; tema?: Tema }) => {
+  const presente = async (
+    p: Pedido,
+    mudar: { bonus?: Bonus; tema?: Tema; linguagem?: Linguagem },
+  ) => {
     const d = p.dados as { bonus?: Bonus; tema?: Tema };
     const dados = {
       ...d,
       bonus: { ...(d.bonus ?? {}), ...(mudar.bonus ?? {}) },
       ...(mudar.tema ? { tema: mudar.tema } : {}),
+      ...(mudar.linguagem ? { linguagem: mudar.linguagem } : {}),
     };
     try {
       await salvarDados(p.slug, dados);
-      setAviso("Presente salvo. Abra em Revisar para conferir.");
+      setAviso(
+        mudar.linguagem
+          ? "Linguagem salva. Abra em Revisar para conferir."
+          : "Presente salvo. Abra em Revisar para conferir.",
+      );
       await carregar();
     } catch {
       setAviso("Não foi possível salvar o presente.");
@@ -352,6 +361,26 @@ export function Painel() {
                   </button>
                 )}
               </div>
+              <label className="mf-linguagem">
+                Linguagem
+                <select
+                  value={
+                    (p.dados as { linguagem?: Linguagem }).linguagem ??
+                    "padrao"
+                  }
+                  onChange={(e) =>
+                    void presente(p, {
+                      linguagem: e.target.value as Linguagem,
+                    })
+                  }
+                >
+                  {LINGUAGENS.map((l) => (
+                    <option key={l.id} value={l.id}>
+                      {l.nome}
+                    </option>
+                  ))}
+                </select>
+              </label>
               {p.plano !== "inesquecivel" && (
                 <details
                   className="mf-presente"

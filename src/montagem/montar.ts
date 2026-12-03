@@ -1,6 +1,7 @@
 /* Transforma as respostas do formulário no formato da Retrô (o mesmo do exemplo). */
 
 import type { Plano, Retro } from "../exemplo/dados";
+import type { Linguagem } from "../exemplo/linguagem";
 import type { Tema } from "../exemplo/temas";
 
 export const MESES_NOME = [
@@ -22,6 +23,8 @@ export type Form = {
   plano: Plano;
   de: string;
   para: string;
+  /* concordância dos textos: padrão, quem recebe é mulher, casal de mulheres */
+  linguagem: Linguagem;
   juntosDesde: string; // AAAA-MM-DD
   whatsapp: string;
   email: string;
@@ -74,6 +77,7 @@ export const formVazio = (plano: Plano): Form => ({
   plano,
   de: "",
   para: "",
+  linguagem: "padrao",
   juntosDesde: "",
   whatsapp: "",
   email: "",
@@ -173,12 +177,8 @@ export function montarRetro(f: Form, fotos: Fotos): Retro {
   const desde = f.juntosDesde
     ? new Date(`${f.juntosDesde}T12:00:00`)
     : new Date(ANO, 0, 1);
-  const inicioAno = new Date(ANO, 0, 1);
   const fimAno = new Date(ANO, 11, 31);
-  const diasNoAno =
-    Math.round(
-      (+fimAno - +(desde > inicioAno ? desde : inicioAno)) / 86400000,
-    ) + 1;
+  const diasNoAno = diasJuntosNoAno(desde, ANO);
   const anos = Math.floor((+fimAno - +desde) / (365.25 * 86400000));
   const anoJuntos =
     anos <= 0 ? "o primeiro ano juntos" : `o ${anos + 1}º ano juntos`;
@@ -188,7 +188,7 @@ export function montarRetro(f: Form, fotos: Fotos): Retro {
     nivel >= 1 ? lista.filter(ok) : [];
 
   const numeros = [
-    { valor: Math.min(365, Math.max(1, diasNoAno)), rotulo: "dias juntos" },
+    { valor: diasNoAno, rotulo: "dias juntos" },
     ...f.numeros
       .filter((n) => num(n.valor) && n.rotulo.trim())
       .map((n) => ({ valor: num(n.valor), rotulo: n.rotulo.trim() })),
@@ -209,6 +209,7 @@ export function montarRetro(f: Form, fotos: Fotos): Retro {
     fotoFavorita: fotos.favorita ?? "casal",
     de: f.de.trim(),
     para: f.para.trim(),
+    linguagem: f.linguagem ?? "padrao",
     ano: ANO,
     juntosDesde: br(f.juntosDesde),
     juntosDesdeData: desde,
@@ -412,11 +413,27 @@ export function montarRetro(f: Form, fotos: Fotos): Retro {
   } as unknown as Retro;
 }
 
+/** Dias juntos dentro do ano da Retrô, contados até hoje (ou até 31/12, se o ano já acabou).
+    Assim bate com o contador ao vivo "Juntos há…". */
+export function diasJuntosNoAno(desde: Date, ano: number, hoje = new Date()) {
+  const inicio = new Date(ano, 0, 1);
+  const fim = new Date(Math.min(+new Date(ano, 11, 31, 23, 59), +hoje));
+  const de = desde > inicio ? desde : inicio;
+  return Math.min(366, Math.max(1, Math.floor((+fim - +de) / 86400000)));
+}
+
 /** Converte as datas que voltam do banco como texto em objetos Date. */
 export function reviverRetro(dados: Retro): Retro {
+  const desde = new Date(dados.juntosDesdeData as unknown as string);
   return {
     ...dados,
-    juntosDesdeData: new Date(dados.juntosDesdeData as unknown as string),
+    juntosDesdeData: desde,
+    /* o primeiro número ("dias juntos") é recalculado a cada visita */
+    numeros: dados.numeros.map((n, k) =>
+      k === 0 && /^dias junt[oa]s$/.test(n.rotulo)
+        ? { ...n, valor: diasJuntosNoAno(desde, dados.ano) }
+        : n,
+    ),
     capsula: {
       ...dados.capsula,
       abre: new Date(dados.capsula.abre as unknown as string),
