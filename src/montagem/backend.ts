@@ -180,6 +180,22 @@ export async function mudarStatus(slug: string, status: Status) {
   if (error) throw error;
 }
 
+export async function salvarDados(slug: string, dados: unknown) {
+  if (modoTeste) {
+    const p = await idbFazer<Pedido | undefined>("pedidos", "readonly", (s) =>
+      s.get(slug),
+    );
+    if (p)
+      await idbFazer("pedidos", "readwrite", (s) => s.put({ ...p, dados }));
+    return;
+  }
+  const { error } = await sb()
+    .from("pedidos")
+    .update({ dados })
+    .eq("slug", slug);
+  if (error) throw error;
+}
+
 export async function entrar(email: string, senha: string) {
   if (modoTeste) return;
   const { error } = await sb().auth.signInWithPassword({

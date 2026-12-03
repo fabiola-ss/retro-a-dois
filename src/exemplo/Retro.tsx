@@ -182,10 +182,13 @@ export function RetroExemplo() {
       : RETRO.tema;
   });
   useEffect(() => {
-    aplicarTema(RETRO.plano === "basica" ? "classico" : tema);
+    aplicarTema(
+      RETRO.plano === "basica" && !RETRO.bonus?.tema ? "classico" : tema,
+    );
   }, [tema]);
 
-  const comTrilha = RETRO.plano !== "basica" && !demo;
+  const comTrilha =
+    (RETRO.plano !== "basica" || !!RETRO.bonus?.trilha) && !demo;
 
   const abrir = () => {
     setAberto(true);

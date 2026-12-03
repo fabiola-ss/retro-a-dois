@@ -676,3 +676,30 @@ textarea {
   line-height: 1.15;
   padding: 0 4px;
 }
+
+/* presente a mais (painel) */
+.mf-presente {
+  margin-top: 12px;
+  border-top: 1px dashed rgba(23, 17, 15, 0.15);
+  padding-top: 10px;
+  font-size: 14px;
+}
+.mf-presente summary {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: #d7263d;
+}
+.mf-presente label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.mf-presente select {
+  font: inherit;
+  padding: 4px 8px;
+  border-radius: 8px;
+}

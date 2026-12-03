@@ -6,6 +6,7 @@ import {
   Copy,
   Eye,
   LogOut,
+  Gift,
   QrCode,
   RefreshCw,
   Send,
@@ -19,10 +20,14 @@ import {
   modoTeste,
   mudarStatus,
   sair,
+  salvarDados,
   type Pedido,
   type Status,
 } from "./backend";
 import { SITE } from "./config";
+import { TEMAS, type Tema } from "../exemplo/temas";
+
+type Bonus = { trilha?: boolean; tema?: boolean; convite?: boolean };
 
 const NOME_PLANO: Record<string, string> = {
   basica: "Básica",
@@ -40,10 +45,20 @@ const linkDa = (p: Pedido) => `${SITE}/r/?id=${p.slug}`;
 const linkLocal = (p: Pedido) => (modoTeste ? `../r/?id=${p.slug}` : linkDa(p));
 
 function whatsapp(p: Pedido) {
-  const d = p.dados as { para?: string };
+  const d = p.dados as { para?: string; bonus?: Bonus };
+  const b = d.bonus ?? {};
+  const mimos = [
+    b.trilha && "a trilha sonora",
+    b.tema && "um tema de cores especial",
+    b.convite && "um convite com QR code para imprimir",
+  ].filter(Boolean) as string[];
+  const presente = mimos.length
+    ? `E preparamos um presentinho a mais para vocês: ${mimos.length > 1 ? `${mimos.slice(0, -1).join(", ")} e ${mimos[mimos.length - 1]}` : mimos[0]}, de cortesia 💛\n\n`
+    : "";
   const msg =
     `Oi, ${p.cliente_nome}! A Retrô de vocês ficou pronta ❤\n\n` +
     `Aqui está o link para entregar para ${d.para ?? "o seu amor"}:\n${linkDa(p)}\n\n` +
+    presente +
     `Dica: abra no celular, com o som ligado. Se quiser algum ajuste, é só responder aqui.`;
   const numero = p.cliente_whatsapp.replace(/\D/g, "");
   const comDdi = numero.length <= 11 ? `55${numero}` : numero;
@@ -166,6 +181,23 @@ export function Painel() {
     await carregar();
   };
 
+  /* mimos fora do plano: trilha sonora, tema de cores e convite com QR */
+  const presente = async (p: Pedido, mudar: { bonus?: Bonus; tema?: Tema }) => {
+    const d = p.dados as { bonus?: Bonus; tema?: Tema };
+    const dados = {
+      ...d,
+      bonus: { ...(d.bonus ?? {}), ...(mudar.bonus ?? {}) },
+      ...(mudar.tema ? { tema: mudar.tema } : {}),
+    };
+    try {
+      await salvarDados(p.slug, dados);
+      setAviso("Presente salvo. Abra em Revisar para conferir.");
+      await carregar();
+    } catch {
+      setAviso("Não foi possível salvar o presente.");
+    }
+  };
+
   if (entrou === null) return null;
   if (!entrou)
     return (
@@ -237,6 +269,9 @@ export function Painel() {
           const extras =
             (p.dados as { extras?: { pet?: boolean; pedido?: boolean } })
               .extras ?? {};
+          const bonus = (p.dados as { bonus?: Bonus }).bonus ?? {};
+          const temaAtual = (p.dados as { tema?: Tema }).tema ?? "classico";
+          const basica = p.plano === "basica";
           return (
             <li key={p.slug} className="mf-pedido">
               <div className="mf-pedido__topo">
@@ -307,7 +342,7 @@ export function Painel() {
                 >
                   <Copy size={16} /> Copiar link
                 </button>
-                {p.plano === "inesquecivel" && (
+                {(p.plano === "inesquecivel" || bonus.convite) && (
                   <button
                     type="button"
                     className="mf-btn mf-btn--leve"
@@ -317,6 +352,73 @@ export function Painel() {
                   </button>
                 )}
               </div>
+              {p.plano !== "inesquecivel" && (
+                <details
+                  className="mf-presente"
+                  open={!!(bonus.trilha || bonus.tema || bonus.convite)}
+                >
+                  <summary>
+                    <Gift size={16} /> Dar um presente a mais
+                  </summary>
+                  {basica && (
+                    <label>
+                      <input
+                        type="checkbox"
+                        checked={!!bonus.trilha}
+                        onChange={(e) =>
+                          void presente(p, {
+                            bonus: { trilha: e.target.checked },
+                          })
+                        }
+                      />
+                      Liberar a trilha sonora
+                    </label>
+                  )}
+                  {basica && (
+                    <label>
+                      <input
+                        type="checkbox"
+                        checked={!!bonus.tema}
+                        onChange={(e) =>
+                          void presente(p, {
+                            bonus: { tema: e.target.checked },
+                          })
+                        }
+                      />
+                      Liberar tema de cores
+                    </label>
+                  )}
+                  {(!basica || bonus.tema) && (
+                    <label>
+                      Tema
+                      <select
+                        value={temaAtual}
+                        onChange={(e) =>
+                          void presente(p, { tema: e.target.value as Tema })
+                        }
+                      >
+                        {TEMAS.map((t) => (
+                          <option key={t.id} value={t.id}>
+                            {t.nome}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  )}
+                  <label>
+                    <input
+                      type="checkbox"
+                      checked={!!bonus.convite}
+                      onChange={(e) =>
+                        void presente(p, {
+                          bonus: { convite: e.target.checked },
+                        })
+                      }
+                    />
+                    Liberar o convite com QR para imprimir
+                  </label>
+                </details>
+              )}
             </li>
           );
         })}

@@ -14,6 +14,8 @@ export const EXEMPLO = {
   tema: "classico" as Tema,
   /* comprou o extra do pedido de namoro/casamento */
   temPedido: false as boolean,
+  /* mimos liberados no painel, fora do plano comprado */
+  bonus: {} as { trilha?: boolean; tema?: boolean; convite?: boolean },
   de: "Ana",
   para: "Leo",
   ano: 2026,
