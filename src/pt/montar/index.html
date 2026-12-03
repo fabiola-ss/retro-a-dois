@@ -16,9 +16,10 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Outfit:wght@400;500;600;700&display=swap"
     />
-    <!-- Meta Pixel (não roda dentro do iframe de demonstração) -->
+    <!-- Meta Pixel: em Portugal só carrega depois de aceitar os cookies (RGPD) -->
     <script>
-      if (window.top === window) {
+      window.carregarPixel = function () {
+        if (window.top !== window || window.fbq) return;
         !(function (f, b, e, v, n, t, s) {
           if (f.fbq) return;
           n = f.fbq = function () {
@@ -44,16 +45,11 @@
         );
         fbq("init", "1169352055553021");
         fbq("track", "PageView");
-      }
+      };
+      try {
+        if (localStorage.getItem("retro-cookies") === "sim") window.carregarPixel();
+      } catch (e) {}
     </script>
-    <noscript
-      ><img
-        height="1"
-        width="1"
-        style="display: none"
-        alt=""
-        src="https://www.facebook.com/tr?id=1169352055553021&ev=PageView&noscript=1"
-    /></noscript>
   </head>
   <body>
     <div id="root"></div>

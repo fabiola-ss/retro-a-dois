@@ -35,13 +35,13 @@ import { FOTOS } from "../exemplo/fotos";
 import { evento } from "../pixel";
 
 /* Versão para Portugal: preço único (a Retrô Inesquecível) e checkout da Hotmart. */
-const PRECO = "12,00";
+const PRECO = "19,00";
 const CHECKOUT = "https://pay.hotmart.com/TROCAR-PELO-LINK"; // link da Hotmart
 
 const iniciarCompra = () =>
   evento("AddToCart", {
     content_name: "Retrô a Dois · Portugal",
-    value: 12,
+    value: 19,
     currency: "EUR",
   });
 
@@ -132,7 +132,7 @@ function MobileBar() {
   return (
     <div className={`ra-mbar${on ? " on" : ""}`} aria-hidden={!on}>
       <div className="ra-mbar__txt">
-        <b>Só 12 €</b>
+        <b>Só 19 €</b>
         <span>Pronta em até 48 horas</span>
       </div>
       <a href="#planos" className="ra-btn" tabIndex={on ? 0 : -1}>
@@ -502,7 +502,7 @@ function Hero() {
           <a href="#planos" className="ra-btn">
             QUERO A NOSSA RETRÔ <ArrowRight size={20} strokeWidth={2.6} />
           </a>
-          <p className="ra-note">Só 12 € · Sem instalar nada</p>
+          <p className="ra-note">Só 19 € · Sem instalar nada</p>
         </div>
       </div>
       {celular ? (
@@ -855,7 +855,7 @@ function ComoFunciona() {
                 <b>Retrô a Dois</b>
                 A tua Retrô está pronta! Agora é só entregar:
                 <br />
-                <span>retroadois.online/ana-e-leo</span>
+                <span>retroadois.online/ines-e-tiago</span>
               </div>
               <div className="ra-ui-row">
                 <span
@@ -901,7 +901,7 @@ function ComoFunciona() {
                   </div>
                   <span className="ra-ui-phone__kicker">2026 foi o ano de</span>
                   <span className="ra-ui-phone__nomes">
-                    Ana <em>&amp;</em> Leo
+                    Inês <em>&amp;</em> Tiago
                   </span>
                   <div className="ra-ui-phone__polaroid">
                     <div>
@@ -998,7 +998,7 @@ function CelularDemo({
       >
         <span className="ra-phone__screen" ref={tela}>
           <iframe
-            src="../exemplo/?demo"
+            src="./exemplo/?demo"
             title="Retrô de exemplo rodando sozinha"
             loading="lazy"
             tabIndex={-1}
@@ -1021,7 +1021,7 @@ function CelularDemo({
           aria-label="Retrô de exemplo"
         >
           <iframe
-            src="../exemplo/"
+            src="./exemplo/"
             title="Retrô de exemplo"
             allow="autoplay; microphone"
           />
@@ -1162,7 +1162,7 @@ function Planos() {
           <p className="ra-note ra-rise" style={{ "--i": 2 } as CSSProperties}>
             Vais fazer um pedido de namoro ou de casamento? A Retrô também pode
             terminar com o pedido.{" "}
-            <a href="../exemplo/?pedido" className="ra-link">
+            <a href="./exemplo/?pedido" className="ra-link">
               Vê como fica
             </a>
           </p>
@@ -1460,7 +1460,7 @@ function CtaFinal() {
             <i aria-hidden="true" />
           </a>
           <p className="ra-note ra-rise" style={{ "--i": 3 } as CSSProperties}>
-            Só 12 € · 14 dias de garantia
+            Só 19 € · 14 dias de garantia
           </p>
         </div>
         <footer className="ra-foot" data-reveal>
@@ -1473,6 +1473,7 @@ function CtaFinal() {
               <a href="#como-funciona">Como funciona</a>
               <a href="#planos">Preço</a>
               <a href="#duvidas">Dúvidas</a>
+              <a href="./privacidade/">Privacidade</a>
             </p>
             <p style={{ marginTop: 10 }}>
               © 2026 Retrô a Dois · MB WAY ou cartão

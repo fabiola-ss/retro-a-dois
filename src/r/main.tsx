@@ -6,6 +6,7 @@ import "../exemplo/retro.css";
 import { usarRetro, type Retro } from "../exemplo/dados";
 import { RetroExemplo } from "../exemplo/Retro";
 import { concordarDados } from "../exemplo/genero";
+import { traduzirPagina, usarIdioma } from "../exemplo/idioma";
 import { lerRetro, resolverArquivos } from "../montagem/backend";
 import { reviverRetro } from "../montagem/montar";
 
@@ -21,6 +22,10 @@ function PaginaRetro() {
       const dados = reviverRetro(
         concordarDados(await resolverArquivos(p.dados as Retro)),
       );
+      if ((dados as { pais?: string }).pais === "pt") {
+        usarIdioma("pt");
+        traduzirPagina();
+      }
       usarRetro(dados);
       document.title = `${dados.de} & ${dados.para} · Retrô a Dois`;
       setEstado("pronta");

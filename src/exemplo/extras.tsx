@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Check, Download, Heart, Share2, Trophy, X } from "lucide-react";
 
 import { Ilustracao, Polaroid } from "./arte";
+import { IDIOMA, t } from "./idioma";
 import { RETRO } from "./dados";
 import { casalDelas } from "./genero";
 
@@ -398,7 +399,7 @@ function Raspadinha({
     ctx.fillStyle = "#4D3F3B";
     ctx.font = "600 15px Outfit, sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText("raspe aqui", r.width / 2, r.height / 2 + 5);
+    ctx.fillText(t("raspe aqui"), r.width / 2, r.height / 2 + 5);
   }, []);
 
   useEffect(() => {
@@ -610,7 +611,7 @@ async function gerarCartao(): Promise<Blob | null> {
     ctx.font = "700 96px Outfit, sans-serif";
     ctx.fillText(n.valor.toLocaleString("pt-BR"), x + 36, y + 125);
     ctx.font = "500 32px Outfit, sans-serif";
-    linhas(n.rotulo, 350)
+    linhas(t(n.rotulo), 350)
       .slice(0, 2)
       .forEach((l, li) => ctx.fillText(l, x + 36, y + 182 + li * 40));
   });
@@ -626,7 +627,7 @@ async function gerarCartao(): Promise<Blob | null> {
   ctx.fillText("Retrô a Dois", 90, 1800);
   ctx.font = "400 32px Outfit, sans-serif";
   ctx.fillStyle = "rgba(251,246,239,0.8)";
-  ctx.fillText("a retrospectiva do casal", 90, 1845);
+  ctx.fillText(t("a retrospectiva do casal"), 90, 1845);
 
   return new Promise((ok) => c.toBlob((b) => ok(b), "image/png"));
 }
@@ -647,7 +648,7 @@ export function Compartilhar() {
     };
     if (nav.canShare?.({ files: [arquivo] })) {
       try {
-        await nav.share({ files: [arquivo], title: "Nossa Retrô" });
+        await nav.share({ files: [arquivo], title: t("Nossa Retrô") });
         return setEstado("");
       } catch {
         /* a pessoa cancelou: cai no download */

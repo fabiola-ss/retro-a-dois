@@ -45,6 +45,7 @@ import {
 } from "./mais";
 import { CartaAudio, JuntosAoVivo, Playlist, Responder } from "./novos";
 import { casalDelas, sozinho } from "./genero";
+import { IDIOMA } from "./idioma";
 import { aplicarTema, TEMAS, type Tema } from "./temas";
 import { criarTrilha } from "./trilha";
 
@@ -452,7 +453,7 @@ export function RetroExemplo() {
             aria-label={`Capítulo ${k} de ${total}`}
           >
             <div className="rx-in">{c.conteudo(vistos.has(k))}</div>
-            {RETRO.ehExemplo && c.plano && (
+            {RETRO.ehExemplo && IDIOMA !== "pt" && c.plano && (
               <span
                 className={`rx-plano${c.plano === "Inesquecível" ? " top" : ""}`}
               >
@@ -1139,7 +1140,13 @@ function Creditos({ on, onDeNovo }: { on: boolean; onDeNovo: () => void }) {
           <RotateCcw size={16} /> Assistir de novo
         </button>
       </div>
-      <a className="rx-assinatura-marca" href="../" target="_top">
+      <a
+        className="rx-assinatura-marca"
+        href={
+          IDIOMA === "pt" && !location.pathname.includes("/pt/") ? "../pt/" : "../"
+        }
+        target="_top"
+      >
         <span>
           <Ilustracao cena={RETRO.fotoFavorita} />
         </span>

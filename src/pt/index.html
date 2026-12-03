@@ -6,7 +6,7 @@
     <title>Retrô a Dois | A retrospetiva interativa do casal</title>
     <meta
       name="description"
-      content="Transforma o vosso ano numa retrospetiva interativa do casal, com fotografias, banda sonora e os momentos que só vocês entendem. Pronta em até 48 horas, por 12 €."
+      content="Transforma o vosso ano numa retrospetiva interativa do casal, com fotografias, banda sonora e os momentos que só vocês entendem. Pronta em até 48 horas, por 19 €."
     />
     <meta
       property="og:title"
@@ -14,7 +14,7 @@
     />
     <meta
       property="og:description"
-      content="A prenda que conta a vossa história. Pronta em até 48 horas, por 12 €."
+      content="A prenda que conta a vossa história. Pronta em até 48 horas, por 19 €."
     />
     <meta property="og:type" content="website" />
     <meta name="theme-color" content="#D7263D" />
@@ -38,9 +38,10 @@
         font: inherit;
       }
     </style>
-    <!-- Meta Pixel (não roda dentro do iframe de demonstração) -->
+    <!-- Meta Pixel: em Portugal só carrega depois de aceitar os cookies (RGPD) -->
     <script>
-      if (window.top === window) {
+      window.carregarPixel = function () {
+        if (window.top !== window || window.fbq) return;
         !(function (f, b, e, v, n, t, s) {
           if (f.fbq) return;
           n = f.fbq = function () {
@@ -66,16 +67,11 @@
         );
         fbq("init", "1169352055553021");
         fbq("track", "PageView");
-      }
+      };
+      try {
+        if (localStorage.getItem("retro-cookies") === "sim") window.carregarPixel();
+      } catch (e) {}
     </script>
-    <noscript
-      ><img
-        height="1"
-        width="1"
-        style="display: none"
-        alt=""
-        src="https://www.facebook.com/tr?id=1169352055553021&ev=PageView&noscript=1"
-    /></noscript>
   </head>
   <body>
     <div id="root"></div>

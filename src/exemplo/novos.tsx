@@ -12,6 +12,7 @@ import {
   Trash2,
 } from "lucide-react";
 
+import { IDIOMA, t } from "./idioma";
 import { RETRO } from "./dados";
 import { concordar } from "./genero";
 
@@ -164,11 +165,14 @@ export function CartaAudio() {
     }
     /* no exemplo: uma voz do próprio aparelho lê a carta */
     const fala = new SpeechSynthesisUtterance(texto);
-    fala.lang = "pt-BR";
+    fala.lang = IDIOMA === "pt" ? "pt-PT" : "pt-BR";
     fala.rate = 0.95;
     const voz = window.speechSynthesis
       .getVoices()
-      .find((v) => v.lang.startsWith("pt"));
+      .find((v) =>
+        IDIOMA === "pt" ? v.lang === "pt-PT" : v.lang.startsWith("pt"),
+      ) ??
+      window.speechSynthesis.getVoices().find((v) => v.lang.startsWith("pt"));
     if (voz) fala.voice = voz;
     const palavras = texto.length;
     fala.onboundary = (e) => setProgresso(e.charIndex / palavras);
@@ -213,7 +217,9 @@ export function CartaAudio() {
           {!arquivo && " · voz de exemplo"}
         </small>
       </span>
-      {RETRO.ehExemplo && <span className="rx-audio__plano">Inesquecível</span>}
+      {RETRO.ehExemplo && IDIOMA !== "pt" && (
+        <span className="rx-audio__plano">Inesquecível</span>
+      )}
     </div>
   );
 }
@@ -233,7 +239,7 @@ export function Responder() {
     !!navigator.mediaDevices?.getUserMedia;
 
   const whatsapp = () => {
-    const msg = texto.trim() || `Acabei de ver a nossa Retrô. Eu te amo! ❤`;
+    const msg = texto.trim() || t(`Acabei de ver a nossa Retrô. Eu te amo! ❤`);
     const numero = RETRO.whatsappDe.replace(/\D/g, "");
     const url = `https://wa.me/${numero}?text=${encodeURIComponent(msg)}`;
     window.open(url, "_blank", "noopener");
@@ -294,7 +300,7 @@ export function Responder() {
     a.download = arq.name;
     a.click();
     URL.revokeObjectURL(url);
-    setAviso(`Áudio salvo. É só mandar para ${RETRO.de} no WhatsApp.`);
+    setAviso(t(`Áudio salvo. É só mandar para ${RETRO.de} no WhatsApp.`));
   };
 
   return (

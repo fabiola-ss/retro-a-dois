@@ -616,7 +616,7 @@ export function FormularioPT() {
                 <small className="mf-dica">
                   Queres ver como fica?{" "}
                   <a
-                    href={`../../exemplo/?tema=${f.tema}`}
+                    href={`../exemplo/?tema=${f.tema}`}
                     target="_blank"
                     rel="noreferrer"
                   >
@@ -1442,7 +1442,11 @@ export function FormularioPT() {
                 onChange={(e) => setAceite(e.target.checked)}
               />
               As fotografias e os textos são nossos (ou temos autorização) e
-              podem ser usados na nossa Retrô.
+              podem ser usados na nossa Retrô, conforme a{" "}
+              <a href="../privacidade/" target="_blank" rel="noreferrer">
+                política de privacidade
+              </a>
+              .
             </label>
           </Bloco>
         )}

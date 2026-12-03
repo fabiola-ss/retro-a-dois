@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Inês &amp; Tiago · Retrô a Dois</title>
+    <meta
+      name="description"
+      content="Exemplo de uma Retrô a Dois completa: o ano de Ana e Leo, capítulo por capítulo."
+    />
+    <meta name="theme-color" content="#D7263D" />
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Outfit:wght@400;500;600;700&display=swap"
+    />
+    <!-- Meta Pixel: em Portugal só carrega depois de aceitar os cookies (RGPD) -->
+    <script>
+      window.carregarPixel = function () {
+        if (window.top !== window || window.fbq) return;
+        !(function (f, b, e, v, n, t, s) {
+          if (f.fbq) return;
+          n = f.fbq = function () {
+            n.callMethod
+              ? n.callMethod.apply(n, arguments)
+              : n.queue.push(arguments);
+          };
+          if (!f._fbq) f._fbq = n;
+          n.push = n;
+          n.loaded = !0;
+          n.version = "2.0";
+          n.queue = [];
+          t = b.createElement(e);
+          t.async = !0;
+          t.src = v;
+          s = b.getElementsByTagName(e)[0];
+          s.parentNode.insertBefore(t, s);
+        })(
+          window,
+          document,
+          "script",
+          "https://connect.facebook.net/en_US/fbevents.js",
+        );
+        fbq("init", "1169352055553021");
+        fbq("track", "PageView");
+      };
+      try {
+        if (localStorage.getItem("retro-cookies") === "sim") window.carregarPixel();
+      } catch (e) {}
+    </script>
+    <script type="module" crossorigin src="../../assets/ptExemplo-C4zuwFi4.js"></script>
+    <link rel="modulepreload" crossorigin href="../../assets/jsx-runtime-BNsZFxw7.js">
+    <link rel="modulepreload" crossorigin href="../../assets/fotos-C3bPFCF1.js">
+    <link rel="modulepreload" crossorigin href="../../assets/trash-2-BjKSILFM.js">
+    <link rel="modulepreload" crossorigin href="../../assets/send-BVhmYoQy.js">
+    <link rel="modulepreload" crossorigin href="../../assets/x-BmV6W6tq.js">
+    <link rel="modulepreload" crossorigin href="../../assets/temas-DKtPjgdy.js">
+    <link rel="modulepreload" crossorigin href="../../assets/Retro-DiVj_F-V.js">
+    <link rel="stylesheet" crossorigin href="../../assets/Retro-DN8caMU6.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 
 import { Ilustracao, Polaroid } from "./arte";
+import { IDIOMA, t } from "./idioma";
 import { RETRO } from "./dados";
 import { casalDelas, concordar } from "./genero";
 import { reduz } from "./extras";
@@ -495,7 +496,11 @@ export function Contrato({ on, auto }: { on: boolean; auto: boolean }) {
     ctx.fillText(`Contrato do amor · ${ano}`, W / 2, 140);
     ctx.fillStyle = "#1C1416";
     ctx.font = "500 36px Outfit, sans-serif";
-    ctx.fillText(`${RETRO.de} e ${RETRO.para} se comprometem a:`, W / 2, 220);
+    ctx.fillText(
+      t(`${RETRO.de} e ${RETRO.para} se comprometem a:`),
+      W / 2,
+      220,
+    );
     ctx.textAlign = "left";
     ctx.font = "400 34px Outfit, sans-serif";
     RETRO.contrato.forEach((cl, i) =>

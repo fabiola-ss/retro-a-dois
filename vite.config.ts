@@ -18,6 +18,8 @@ export default defineConfig({
         retro: resolve(import.meta.dirname, "src/r/index.html"),
         painel: resolve(import.meta.dirname, "src/painel/index.html"),
         pt: resolve(import.meta.dirname, "src/pt/index.html"),
+        ptExemplo: resolve(import.meta.dirname, "src/pt/exemplo/index.html"),
+        ptPrivacidade: resolve(import.meta.dirname, "src/pt/privacidade/index.html"),
         ptMontar: resolve(import.meta.dirname, "src/pt/montar/index.html"),
       },
     },

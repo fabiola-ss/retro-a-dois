@@ -320,7 +320,7 @@ export function Painel() {
               {p.status === "novo" && (
                 <p className="mf-pedido__aviso">
                   {dePortugal(p)
-                    ? "Antes de aprovar, confira na Hotmart se este e-mail pagou a Retrô de Portugal (12 €)."
+                    ? "Antes de aprovar, confira na Hotmart se este e-mail pagou a Retrô de Portugal (19 €)."
                     : `Antes de aprovar, confira na Kiwify se este e-mail pagou o plano ${NOME_PLANO[p.plano]}.`}
                 </p>
               )}
