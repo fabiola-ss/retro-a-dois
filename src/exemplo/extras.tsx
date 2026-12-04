@@ -243,7 +243,9 @@ export function Quiz({ auto }: { auto: boolean }) {
           </h2>
           <p className="rx-texto">
             {acertos === q.length
-              ? "Concordância total. Conhecem um ao outro de cor."
+              ? casalDelas()
+              ? "Concordância total. Conhecem uma à outra de cor."
+              : "Concordância total. Conhecem um ao outro de cor."
               : acertos >= q.length / 2
                 ? "Quase sempre na mesma página. O resto vocês resolvem em 2027."
                 : "Hmm. Vocês precisam de mais cafés de domingo."}

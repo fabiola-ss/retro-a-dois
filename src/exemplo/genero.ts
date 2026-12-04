@@ -27,6 +27,7 @@ export function concordar(texto: string): string {
 function fem(texto: string): string {
   return texto
     .replace(/\bjuntos\b/g, "juntas")
+    .replace(/\bum ao outro\b/g, "uma à outra")
     .replace(/\bJuntos\b/g, "Juntas")
     .replace(/\bJUNTOS\b/g, "JUNTAS")
     .replace(/\bnós dois\b/gi, (m) => (m[0] === "N" ? "Nós duas" : "nós duas"))
